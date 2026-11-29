@@ -117,9 +117,12 @@ a:focus-visible {
   cursor: not-allowed;
 }
 
-/* Шапка сайта */
+/* Шапка сайта: закреплена сверху при прокрутке */
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   padding: var(--space-lg);
   background-color: var(--color-surface);
 }
@@ -181,6 +184,12 @@ a:focus-visible {
   border-radius: var(--radius-lg);
 }
 
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
 /* Универсальный раздел страницы */
 
 .section {
@@ -210,9 +219,11 @@ a:focus-visible {
   gap: var(--space-lg);
 }
 
-/* Карточка товара: переиспользуемый компонент */
+/* Карточка товара: переиспользуемый компонент.
+   position: relative нужен для абсолютного бейджа. */
 
 .product-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
@@ -234,8 +245,32 @@ a:focus-visible {
   border-color: var(--color-danger);
 }
 
+/* Бейдж карточки: позиционируется относительно карточки */
+
+.product-card__badge {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  z-index: 1;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  border-radius: var(--radius-sm);
+}
+
+.product-card__badge--new {
+  background-color: var(--color-success);
+}
+
+.product-card__badge--discount {
+  background-color: var(--color-danger);
+}
+
 .product-card__title {
   margin: 0;
+  padding-right: 64px;
   color: var(--color-text);
 }
 
@@ -253,12 +288,108 @@ a:focus-visible {
   color: var(--color-danger);
 }
 
-.product-card__button {
+/* Кнопки карточки прижаты к нижнему краю */
+
+.product-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
   margin-top: auto;
+}
+
+.product-card__button {
   align-self: flex-start;
 }
 
+/* Страница карточки товара */
+
+.product-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-xl);
+}
+
+.product-detail__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.product-detail__title {
+  margin: 0 0 var(--space-md);
+}
+
+.product-detail__price {
+  margin: 0 0 var(--space-md);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.product-detail__description {
+  margin: 0 0 var(--space-md);
+  color: var(--color-muted);
+}
+
+.product-detail__features {
+  margin: 0 0 var(--space-lg);
+  padding-left: var(--space-lg);
+}
+
+.product-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* Таблица характеристик товара */
+
+.product-table {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-collapse: collapse;
+  background-color: var(--color-bg);
+}
+
+.product-table__caption {
+  padding: var(--space-sm) 0;
+  text-align: left;
+  color: var(--color-muted);
+}
+
+.product-table th,
+.product-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.product-table thead th {
+  background-color: var(--color-surface);
+}
+
+.product-table tbody th {
+  width: 40%;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.product-table tbody tr:last-child th,
+.product-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
 /* Страница каталога */
+
+.catalog-title {
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-md);
+}
 
 .catalog-layout {
   max-width: var(--container-width);
@@ -324,6 +455,7 @@ a:focus-visible {
   color: var(--color-primary);
 }
 
+.breadcrumbs__link + .breadcrumbs__link::before,
 .breadcrumbs__current::before {
   content: " / ";
   color: var(--color-muted);
@@ -334,6 +466,31 @@ a:focus-visible {
 .site-footer {
   padding: var(--space-lg);
   background-color: var(--color-surface);
+}
+
+/* Кнопка «Наверх»: закреплена в правом нижнем углу окна */
+
+.to-top {
+  position: fixed;
+  right: var(--space-lg);
+  bottom: var(--space-lg);
+  z-index: 90;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.to-top:hover {
+  color: var(--color-white);
+  background-color: var(--color-primary-dark);
+}
+
+.to-top:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: -4px;
 }
 
 /* ===============================
@@ -356,6 +513,38 @@ a:focus-visible {
 
 .order-dialog__title {
   margin-top: 0;
+}
+
+/* Страница заявки: форма и поясняющий блок */
+
+.order-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--space-xl);
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-xl);
+}
+
+.order-summary {
+  align-self: start;
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.order-summary__title {
+  margin-top: 0;
+}
+
+.order-summary__list {
+  margin: 0 0 var(--space-md);
+  padding-left: var(--space-lg);
+}
+
+.order-summary__text {
+  margin: 0;
+  color: var(--color-muted);
 }
 
 /* Поле формы: группа «подпись + поле ввода» */
