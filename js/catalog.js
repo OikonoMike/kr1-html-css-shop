@@ -61,11 +61,8 @@ filterForm.addEventListener('submit', (event) => {
   applyFilter();
 });
 
-// Пересчитываем результат сразу при вводе цены и смене категории.
-[priceFromInput, priceToInput].forEach((input) => {
-  input.addEventListener('input', applyFilter);
-});
-
+// Флажки категорий синхронизируются сразу, а сам фильтр применяется
+// только по кнопке «Применить».
 categoryInputs.forEach((input) => {
   input.addEventListener('change', () => {
     // «Все товары» несовместим с отдельными категориями.
@@ -85,8 +82,6 @@ categoryInputs.forEach((input) => {
         }
       });
     }
-
-    applyFilter();
   });
 });
 
