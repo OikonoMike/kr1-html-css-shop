@@ -615,6 +615,38 @@ a:focus-visible {
   background-color: var(--color-success-bg);
 }
 
+/* Страница 404 */
+
+.error-page {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.error-page__code {
+  margin: 0;
+  font-size: 96px;
+  font-weight: bold;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.error-page__title {
+  margin-top: var(--space-md);
+}
+
+.error-page__text {
+  color: var(--color-muted);
+}
+
+.error-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
 /* ===============================
    6. Поведение страницы
    =============================== */
