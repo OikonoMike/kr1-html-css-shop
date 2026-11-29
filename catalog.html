@@ -11,6 +11,7 @@
   <title>Каталог товаров — Учебный интернет-магазин</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/catalog.js" defer></script>
 </head>
   <body>
   <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
@@ -69,13 +70,18 @@
             </label>
 
             <label class="catalog-filters__label">
-              <input type="checkbox" name="category" value="popular">
-              Популярные
+              <input type="checkbox" name="category" value="hit">
+              Хиты
             </label>
 
             <label class="catalog-filters__label">
               <input type="checkbox" name="category" value="new">
               Новинки
+            </label>
+
+            <label class="catalog-filters__label">
+              <input type="checkbox" name="category" value="sale">
+              Со скидкой
             </label>
           </fieldset>
 
@@ -89,15 +95,26 @@
             <input class="catalog-filters__input" id="price-to" name="price-to" type="number" min="0" placeholder="5000">
           </fieldset>
 
-          <button class="button button--primary" type="submit">Применить</button>
+          <div class="catalog-filters__actions">
+            <button class="button button--primary" type="submit">Применить</button>
+            <button class="button button--secondary" type="reset">Сбросить</button>
+          </div>
         </form>
       </aside>
 
       <section class="catalog-products">
         <h2 class="catalog-products__title">Список товаров</h2>
 
+        <p class="catalog-products__status" id="catalog-status" role="status" aria-live="polite">
+          Показано 3 из 3 товаров
+        </p>
+
+        <p class="catalog-empty" id="catalog-empty" hidden>
+          По выбранным условиям товары не найдены. Измените диапазон цены или категорию.
+        </p>
+
         <div class="products-grid">
-          <article class="product-card product-card--featured">
+          <article class="product-card product-card--featured" data-price="1000" data-category="hit">
             <span class="product-card__badge">Хит</span>
             <h3 class="product-card__title">Товар 1</h3>
             <p class="product-card__description">Краткое описание учебного товара.</p>
@@ -107,7 +124,7 @@
               <a class="button button--primary" href="order.html">Заказать</a>
             </div>
           </article>
-          <article class="product-card">
+          <article class="product-card" data-price="1500" data-category="new">
             <span class="product-card__badge product-card__badge--new">Новинка</span>
             <h3 class="product-card__title">Товар 2</h3>
             <p class="product-card__description">Краткое описание учебного товара.</p>
@@ -117,7 +134,7 @@
               <a class="button button--primary" href="order.html">Заказать</a>
             </div>
           </article>
-          <article class="product-card product-card--discount">
+          <article class="product-card product-card--discount" data-price="2000" data-category="sale">
             <span class="product-card__badge product-card__badge--discount">Скидка</span>
             <h3 class="product-card__title">Товар 3</h3>
             <p class="product-card__description">Краткое описание учебного товара.</p>

@@ -466,6 +466,36 @@ a:focus-visible {
   grid-area: products;
 }
 
+/* Строка состояния фильтра */
+
+.catalog-products__status {
+  margin: 0 0 var(--space-md);
+  color: var(--color-muted);
+}
+
+/* Сообщение о пустом результате фильтрации */
+
+.catalog-empty {
+  margin: 0 0 var(--space-md);
+  padding: var(--space-md);
+  border-left: 4px solid var(--color-danger);
+  background-color: var(--color-surface);
+}
+
+/* Скрытая фильтром карточка: атрибут hidden важнее display: flex */
+
+.product-card[hidden] {
+  display: none;
+}
+
+/* Кнопки фильтра */
+
+.catalog-filters__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
 /* Хлебные крошки */
 
 .breadcrumbs {
