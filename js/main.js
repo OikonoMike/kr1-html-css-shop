@@ -10,6 +10,12 @@ const closeDialogButton = document.getElementById('close-order-dialog');
 // Получаем скрытое поле, в которое будет записан выбранный товар.
 const selectedProductInput = document.getElementById('selected-product');
 
+// Получаем первое поле формы, чтобы перевести в него фокус при открытии окна.
+const nameInput = document.getElementById('order-name');
+
+// Запоминаем кнопку, которая открыла окно, чтобы вернуть на неё фокус.
+let lastFocusedButton = null;
+
 // Перебираем все кнопки «Заказать».
 orderButtons.forEach((button) => {
   button.addEventListener('click', () => {
@@ -19,14 +25,28 @@ orderButtons.forEach((button) => {
     // Записываем название товара в скрытое поле формы.
     selectedProductInput.value = productName;
 
+    // Запоминаем кнопку, с которой открыли окно.
+    lastFocusedButton = button;
+
     // Открываем модальное окно.
     orderDialog.showModal();
+
+    // Переводим фокус в первое поле формы.
+    nameInput.focus();
   });
 });
 
 // Закрываем модальное окно по кнопке «Закрыть».
 closeDialogButton.addEventListener('click', () => {
   orderDialog.close();
+});
+
+// После закрытия окна возвращаем фокус на кнопку, которая его открыла.
+orderDialog.addEventListener('close', () => {
+  if (lastFocusedButton) {
+    lastFocusedButton.focus();
+    lastFocusedButton = null;
+  }
 });
 
 // Получаем форму заявки.
