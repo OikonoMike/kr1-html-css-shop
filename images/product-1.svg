@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="product-image-title">
+  <title id="product-image-title">Учебный товар</title>
+  <rect width="800" height="600" fill="#eef5ff"/>
+  <circle cx="650" cy="120" r="90" fill="#dce9f9"/>
+  <circle cx="140" cy="500" r="70" fill="#dce9f9"/>
+  <rect x="250" y="130" width="300" height="340" rx="28" fill="#0057b8"/>
+  <rect x="286" y="166" width="228" height="150" rx="12" fill="#eef5ff"/>
+  <rect x="286" y="336" width="140" height="12" rx="6" fill="#9dc0e8"/>
+  <rect x="286" y="360" width="96" height="12" rx="6" fill="#9dc0e8"/>
+  <circle cx="400" cy="420" r="32" fill="#eef5ff"/>
+  <circle cx="400" cy="420" r="14" fill="#0057b8"/>
+</svg>

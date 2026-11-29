@@ -25,6 +25,12 @@
             <a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a>
           </li>
           <li class="site-nav__item">
+            <a class="site-nav__link" href="product.html">Карточка товара</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="order.html">Заявка</a>
+          </li>
+          <li class="site-nav__item">
             <a class="site-nav__link" href="contacts.html">Контакты</a>
           </li>
           <li class="site-nav__item">
@@ -32,9 +38,6 @@
           </li>
           <li class="site-nav__item">
             <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
           </li>
         </ul>
       </nav>
@@ -46,6 +49,8 @@
       <a class="breadcrumbs__link" href="index.html">Главная</a>
       <span class="breadcrumbs__current">Каталог</span>
     </nav>
+
+    <h1 class="section__title catalog-title">Каталог товаров</h1>
 
     <section class="catalog-layout">
       <aside class="catalog-filters">
@@ -90,40 +95,34 @@
 
         <div class="products-grid">
           <article class="product-card product-card--featured">
+            <span class="product-card__badge">Хит</span>
             <h3 class="product-card__title">Товар 1</h3>
             <p class="product-card__description">Краткое описание учебного товара.</p>
             <p class="product-card__price">Цена: 1000 руб.</p>
-            <button
-              class="button button--primary product-card__button"
-              type="button"
-              data-product="Товар 1"
-            >
-              Заказать
-            </button>
+            <div class="product-card__actions">
+              <a class="button button--secondary" href="product.html">Подробнее</a>
+              <a class="button button--primary" href="order.html">Заказать</a>
+            </div>
           </article>
           <article class="product-card">
+            <span class="product-card__badge product-card__badge--new">Новинка</span>
             <h3 class="product-card__title">Товар 2</h3>
             <p class="product-card__description">Краткое описание учебного товара.</p>
             <p class="product-card__price">Цена: 1500 руб.</p>
-            <button
-              class="button button--primary product-card__button"
-              type="button"
-              data-product="Товар 2"
-            >
-              Заказать
-            </button>
+            <div class="product-card__actions">
+              <a class="button button--secondary" href="product.html">Подробнее</a>
+              <a class="button button--primary" href="order.html">Заказать</a>
+            </div>
           </article>
-          <article class="product-card">
+          <article class="product-card product-card--discount">
+            <span class="product-card__badge product-card__badge--discount">Скидка</span>
             <h3 class="product-card__title">Товар 3</h3>
             <p class="product-card__description">Краткое описание учебного товара.</p>
             <p class="product-card__price">Цена: 2000 руб.</p>
-            <button
-              class="button button--primary product-card__button"
-              type="button"
-              data-product="Товар 3"
-            >
-              Заказать
-            </button>
+            <div class="product-card__actions">
+              <a class="button button--secondary" href="product.html">Подробнее</a>
+              <a class="button button--primary" href="order.html">Заказать</a>
+            </div>
           </article>
         </div>
       </section>
@@ -134,5 +133,7 @@
     <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
     <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
   </footer>
+
+  <a class="to-top" href="#">Наверх</a>
 </body>
 </html>
