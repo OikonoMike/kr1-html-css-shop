@@ -851,3 +851,20 @@ html {
     flex-wrap: wrap;
   }
 }
+/* Состояние active: кнопка нажимается */
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button--primary:active {
+  background-color: #003f86;
+}
+
+.button--secondary:active {
+  background-color: #dbe8f7;
+}
+
+.site-nav__link:active {
+  transform: translateY(1px);
+}

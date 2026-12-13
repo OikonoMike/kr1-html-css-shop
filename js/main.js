@@ -52,6 +52,20 @@ orderDialog.addEventListener('close', () => {
 // Получаем форму заявки.
 const orderForm = document.getElementById('order-form');
 
+// Кнопка отправки закрыта, пока не отмечено согласие (состояние disabled).
+const agreementInput = document.getElementById('order-agreement');
+const submitButton = document.getElementById('order-submit');
+
+if (agreementInput && submitButton) {
+  const syncSubmit = () => {
+    submitButton.disabled = !agreementInput.checked;
+  };
+
+  agreementInput.addEventListener('change', syncSubmit);
+  orderForm.addEventListener('reset', () => window.setTimeout(syncSubmit, 0));
+  syncSubmit();
+}
+
 // Получаем сообщение об успешной отправке.
 const successMessage = document.getElementById('success-message');
 

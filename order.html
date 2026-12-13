@@ -140,10 +140,14 @@
         </div>
 
         <div class="order-form__actions">
-          <button class="button button--primary" type="submit">Отправить заявку</button>
+          <button class="button button--primary" id="order-submit" type="submit" disabled>Отправить заявку</button>
           <a class="button button--secondary" href="catalog.html">Вернуться в каталог</a>
         </div>
       </form>
+
+      <p class="success-message" id="order-success" role="status" aria-live="polite" hidden>
+        Заявка отправлена! Мы свяжемся с вами в ближайшее время.
+      </p>
 
       <aside class="order-summary">
         <h2 class="order-summary__title">Как оформить заявку</h2>
@@ -166,5 +170,6 @@
   </footer>
 
   <a class="to-top" href="#">Наверх</a>
+  <script src="js/order.js" defer></script>
 </body>
 </html>
