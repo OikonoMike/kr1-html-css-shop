@@ -1,3 +1,14 @@
+// Высота закреплённой шапки: фильтр должен прилипать под ней, а не уходить под неё.
+const siteHeader = document.querySelector('.site-header');
+
+if (siteHeader) {
+  const syncHeaderHeight = () => {
+    document.documentElement.style.setProperty('--header-height', siteHeader.offsetHeight + 'px');
+  };
+
+  syncHeaderHeight();
+  window.addEventListener('resize', syncHeaderHeight);
+}
 // Фильтр каталога: отбирает карточки по цене и категории без перезагрузки страницы.
 
 // Получаем форму фильтров.
