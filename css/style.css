@@ -759,3 +759,95 @@ html {
   outline: 2px dashed var(--color-primary);
   outline-offset: 4px;
 }
+
+/* Изображения в карточках товара */
+
+.product-card__media {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+}
+
+/* Отзывы покупателей */
+
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.review__rating {
+  margin: 0;
+  color: #f2a900;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.review__text {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.review__author {
+  margin: 0;
+  color: var(--color-muted);
+  font-weight: 700;
+}
+
+/* Фиксированный фильтр каталога: остаётся на экране при прокрутке */
+
+@media (min-width: 901px) {
+  .catalog-filters {
+    position: sticky;
+    top: var(--space-md);
+    align-self: start;
+    max-height: calc(100vh - 2 * var(--space-md));
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .reviews {
+    grid-template-columns: 1fr;
+  }
+}
+/* Адаптивность: одна колонка на узких экранах */
+
+@media (max-width: 900px) {
+  .catalog-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "filters"
+      "products";
+  }
+
+  .catalog-filters {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .products-grid,
+  .reviews,
+  .product-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .site-nav__list {
+    flex-wrap: wrap;
+  }
+}

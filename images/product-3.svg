@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="product-image-3-title">
+  <title id="product-image-3-title">Учебный товар в круглой упаковке</title>
+  <rect width="800" height="600" fill="#fff4ec"/>
+  <circle cx="660" cy="120" r="85" fill="#ffe2cf"/>
+  <circle cx="150" cy="520" r="70" fill="#ffe2cf"/>
+  <circle cx="400" cy="320" r="170" fill="#e2622c"/>
+  <circle cx="400" cy="320" r="128" fill="#fff4ec"/>
+  <circle cx="400" cy="320" r="86" fill="#e2622c"/>
+  <circle cx="400" cy="320" r="30" fill="#fff4ec"/>
+  <path d="M400 96v40M400 504v40M176 320h40M584 320h40" stroke="#e2622c" stroke-width="14" stroke-linecap="round"/>
+</svg>
