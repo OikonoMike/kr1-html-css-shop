@@ -102,6 +102,7 @@ a:focus-visible {
 
 .button {
   display: inline-block;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.05s ease, box-shadow 0.15s ease;
   padding: var(--space-sm) var(--space-md);
   border: none;
   border-radius: var(--radius-sm);
@@ -766,8 +767,7 @@ html {
 }
 
 :target {
-  outline: 2px dashed var(--color-primary);
-  outline-offset: 4px;
+  scroll-margin-top: 140px;
 }
 
 /* Изображения в карточках товара */
@@ -864,16 +864,18 @@ html {
 /* Состояние active: кнопка нажимается */
 
 .button:active {
-  transform: translateY(1px);
+  transform: translateY(3px) scale(0.98);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.25);
 }
 
 .button--primary:active {
   color: var(--color-white);
-  background-color: #003f86;
+  background-color: #002f66;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35);
 }
 
 .button--secondary:active {
-  background-color: #dbe8f7;
+  background-color: #c7dcf3;
 }
 
 .site-nav__link:active {
