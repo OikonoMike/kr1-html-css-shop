@@ -116,6 +116,7 @@ a:focus-visible {
 }
 
 .button--primary:hover {
+  color: var(--color-white);
   background-color: var(--color-primary-dark);
 }
 
@@ -867,6 +868,7 @@ html {
 }
 
 .button--primary:active {
+  color: var(--color-white);
   background-color: #003f86;
 }
 
